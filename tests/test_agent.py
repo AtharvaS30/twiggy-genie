@@ -41,3 +41,20 @@ def test_order_needs_a_yes(live, monkeypatch):
         assert "Reply yes" in say("order something")[-1]["text"]
         assert "placed" in say("yes")[-1]["text"]
         assert client.get("/").status_code == 200
+
+
+def test_busy_model_uses_backup(monkeypatch):
+    import asyncio
+    tried = []
+
+    class Busy:
+        async def post(self, url, json, headers):
+            tried.append(json["model"])
+            return httpx.Response(503 if json["model"] == agent.MODEL else 200)
+
+    async def no_wait(_):
+        pass
+
+    monkeypatch.setattr(agent.asyncio, "sleep", no_wait)
+    res = asyncio.run(agent.ask_llm(Busy(), {}))
+    assert res.status_code == 200 and tried == [agent.MODEL, agent.MODEL, agent.FALLBACK]
