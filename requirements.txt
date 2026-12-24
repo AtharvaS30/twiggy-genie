@@ -4,3 +4,4 @@ pytest
 fastapi
 uvicorn
 httpx
+mcp==1.30.0

@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException
@@ -9,11 +10,22 @@ from sqlalchemy.exc import IntegrityError
 from app import orders
 from app.auth import check_password, hash_password, issue_token, user_for_token
 from app.db import Session, User
+from app.mcp_server import BearerAuth, mcp
 from app.search import city_centre, search_restaurants
 from app.seed import seed
 
 seed()  # creates tables and loads data if empty
-app = FastAPI(title="Twiggy Commerce API")
+mcp_app = mcp.streamable_http_app()  # serves /mcp
+
+
+@asynccontextmanager
+async def lifespan(_):
+    async with mcp.session_manager.run():
+        yield
+
+
+app = FastAPI(title="Twiggy Commerce API", lifespan=lifespan)
+app.add_middleware(BearerAuth)
 bearer = HTTPBearer()
 
 
@@ -132,3 +144,6 @@ def track(order_id: int, user: User = Depends(current_user)):
 @app.post("/api/orders/{order_id}/cancel")
 def cancel(order_id: int, user: User = Depends(current_user)):
     return orders.cancel_order(user, order_id)
+
+
+app.mount("/", mcp_app)  # keep last, so the routes above match first
