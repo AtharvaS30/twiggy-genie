@@ -38,7 +38,7 @@ def test_order_needs_a_yes(live, monkeypatch):
             res = client.post("/api/chat", json={"message": text}, headers=h)
             return [json.loads(line) for line in res.text.splitlines()]
 
-        assert "Reply yes" in say("order something")[-1]["text"]
+        assert "Reply yes" in say("add it")[-1]["text"]
         assert "placed" in say("yes")[-1]["text"]
         assert client.get("/").status_code == 200
 
@@ -58,3 +58,11 @@ def test_busy_model_uses_backup(monkeypatch):
     monkeypatch.setattr(agent.asyncio, "sleep", no_wait)
     res = asyncio.run(agent.ask_llm(Busy(), {}))
     assert res.status_code == 200 and tried == [agent.MODEL, agent.MODEL, agent.FALLBACK]
+
+
+def test_no_add_until_user_chooses(live):
+    # D0001 is Mysore Masala Dosa
+    assert not agent.user_chose("something spicy under 300", "D0001")
+    assert agent.user_chose("the masala dosa", "D0001")
+    assert agent.user_chose("add the first one", "D0001")
+    assert agent.user_chose("2", "D0001")

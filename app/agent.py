@@ -6,17 +6,25 @@ import re
 
 import httpx
 
+from app.db import Dish, Session
+
 LLM_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 YES = re.compile(r"(yes|y|ok|okay|confirm|haan|yes please|place it|place( the)? order)[.!]*", re.I)
 FALLBACK = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
 BUSY = {429, 500, 502, 503, 504}
 HIDDEN = {"place_order"}  # the LLM never gets this tool
+# words that show the user is picking something, or a bare option number
+PICKS = re.compile(r"\b(add|it|that|this|first|second|third|two|more|another|option|swap|replace|same)\b"
+                   r"|^\s*[1-5]\s*$", re.I)
 sessions: dict[int, dict] = {}  # in memory: chats reset when the server restarts
 
 PROMPT = """You are Genie, a food ordering assistant for Twiggy.
 User profile: diet={diet}, allergies={allergens}, city={city}, budget=Rs {budget}.
 Use tools; never invent dishes or prices. add_to_cart ADDS quantity ("make it two" adds 1).
+Never call add_to_cart until the user has named the dish or picked an option you listed.
+For a general request like "something spicy", show up to 5 matching menu items with
+restaurant and price, then ask which one they want.
 To swap, remove with a negative quantity, then add. If the request is ambiguous, ask ONE question.
 If something does not exist, say so. When the cart is ready, call preview_order, list items
 and total, and ask the user to reply yes. You cannot place orders yourself.
@@ -47,6 +55,18 @@ async def mcp(app, token, method, params):
                            headers={"Authorization": f"Bearer {token}",
                                     "Accept": "application/json, text/event-stream"})
         return res.json()["result"]
+
+
+def user_chose(message: str, dish_id: str) -> bool:
+    """True if the message picks something or names a word from the dish."""
+    if PICKS.search(message):
+        return True
+    with Session() as s:
+        dish = s.get(Dish, dish_id)
+    if not dish:
+        return True  # let the cart report "Dish not found"
+    words = re.findall(r"[a-z]{4,}", dish.name.split("(")[0].lower())
+    return any(w in message.lower() for w in words)
 
 
 async def chat(app, user, token, message):
@@ -107,6 +127,10 @@ async def chat(app, user, token, message):
                 yield {"type": "tool", "name": name, "args": args}
                 if name in HIDDEN:
                     result = {"isError": True, "content": [{"text": "Not allowed"}]}
+                elif (name == "add_to_cart" and args.get("quantity", 1) > 0
+                      and not user_chose(message, args.get("dish_id", ""))):
+                    result = {"isError": True, "content": [{"text":
+                        "The user has not chosen a dish. List options and ask which one."}]}
                 else:
                     result = await mcp(app, token, "tools/call", {"name": name, "arguments": args})
                 if name == "add_to_cart":
