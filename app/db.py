@@ -58,3 +58,31 @@ class Token(Base):
     __tablename__ = "tokens"
     token_hash: Mapped[str] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+
+
+class Cart(Base):
+    __tablename__ = "carts"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    restaurant_id: Mapped[str]
+    items: Mapped[dict] = mapped_column(JSON)  # {dish_id: quantity}
+
+
+class Confirmation(Base):
+    __tablename__ = "confirmations"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    items: Mapped[dict] = mapped_column(JSON)
+    total: Mapped[int]
+    expires_at: Mapped[float]
+    used: Mapped[bool] = mapped_column(default=False)
+
+
+class Order(Base):
+    __tablename__ = "orders"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    restaurant_id: Mapped[str]
+    items: Mapped[dict] = mapped_column(JSON)
+    total: Mapped[int]
+    created_at: Mapped[float]
+    cancelled: Mapped[bool] = mapped_column(default=False)

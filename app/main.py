@@ -2,9 +2,11 @@ from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.exc import IntegrityError
 
+from app import orders
 from app.auth import check_password, hash_password, issue_token, user_for_token
 from app.db import Session, User
 from app.search import city_centre, search_restaurants
@@ -88,3 +90,45 @@ def restaurants(cuisine: str | None = None, veg: bool = False, max_price: int | 
                 min_rating: float = 0, max_eta: int | None = None,
                 user: User = Depends(current_user)):
     return search_restaurants(user, cuisine, veg, max_price, min_rating, max_eta)
+
+
+@app.exception_handler(orders.OrderError)
+def order_error(request, exc):
+    return JSONResponse({"detail": str(exc)}, status_code=400)
+
+
+@app.get("/api/restaurants/{restaurant_id}/menu")
+def menu(restaurant_id: str, user: User = Depends(current_user)):
+    return orders.get_menu(user, restaurant_id)
+
+
+@app.get("/api/cart")
+def cart(user: User = Depends(current_user)):
+    return orders.view_cart(user)
+
+
+@app.post("/api/cart")
+def add(dish_id: str, quantity: int = 1, replace_cart: bool = False,
+        user: User = Depends(current_user)):
+    return orders.add_to_cart(user, dish_id, quantity, replace_cart)
+
+
+@app.post("/api/orders/preview")
+def preview(user: User = Depends(current_user)):
+    return orders.preview_order(user)
+
+
+@app.post("/api/orders")
+def place(confirmation_id: str, high_total_approved: bool = False,
+          user: User = Depends(current_user)):
+    return orders.place_order(user, confirmation_id, high_total_approved)
+
+
+@app.get("/api/orders/{order_id}")
+def track(order_id: int, user: User = Depends(current_user)):
+    return orders.track_order(user, order_id)
+
+
+@app.post("/api/orders/{order_id}/cancel")
+def cancel(order_id: int, user: User = Depends(current_user)):
+    return orders.cancel_order(user, order_id)
