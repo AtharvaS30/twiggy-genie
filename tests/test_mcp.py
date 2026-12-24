@@ -1,7 +1,3 @@
-from fastapi.testclient import TestClient
-
-from app.main import app
-
 HEADERS = {"Accept": "application/json, text/event-stream"}
 
 
@@ -11,8 +7,9 @@ def rpc(client, method, params=None, token=None):
                        json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}})
 
 
-def test_mcp():
-    with TestClient(app) as client:  # "with" starts the MCP session manager
+def test_mcp(live):
+    if True:
+        client = live
         token = client.post("/api/eval/token", json={
             "diet": "veg", "allergens": [], "city": "Pune", "budget": 500}).json()["token"]
         assert rpc(client, "tools/list").status_code == 401

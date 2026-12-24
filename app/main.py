@@ -1,13 +1,15 @@
+import json
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.exc import IntegrityError
 
-from app import orders
+from app import agent, orders
 from app.auth import check_password, hash_password, issue_token, user_for_token
 from app.db import Session, User
 from app.mcp_server import BearerAuth, mcp
@@ -144,6 +146,24 @@ def track(order_id: int, user: User = Depends(current_user)):
 @app.post("/api/orders/{order_id}/cancel")
 def cancel(order_id: int, user: User = Depends(current_user)):
     return orders.cancel_order(user, order_id)
+
+
+class Message(BaseModel):
+    message: str = Field(min_length=1, max_length=1000)
+
+
+@app.post("/api/chat")
+def chat(body: Message, cred: HTTPAuthorizationCredentials = Depends(bearer),
+         user: User = Depends(current_user)):
+    async def stream():
+        async for event in agent.chat(app, user, cred.credentials, body.message):
+            yield json.dumps(event) + "\n"
+    return StreamingResponse(stream(), media_type="application/x-ndjson")
+
+
+@app.get("/")
+def home():
+    return FileResponse(Path(__file__).parent / "static" / "index.html")
 
 
 app.mount("/", mcp_app)  # keep last, so the routes above match first
