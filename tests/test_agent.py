@@ -34,13 +34,22 @@ def test_order_needs_a_yes(live, monkeypatch):
         dish = client.get(f"/api/restaurants/{rid}/menu", headers=h).json()[0]["id"]
         monkeypatch.setattr(httpx.AsyncClient, "post", fake_post)
 
+        chat = {}
+
         def say(text):
-            res = client.post("/api/chat", json={"message": text}, headers=h)
-            return [json.loads(line) for line in res.text.splitlines()]
+            res = client.post("/api/chat", json={"message": text, **chat}, headers=h)
+            events = [json.loads(line) for line in res.text.splitlines()]
+            chat["conversation_id"] = events[0]["id"]
+            return events
 
         assert "Reply yes" in say("add it")[-1]["text"]
         assert "placed" in say("yes")[-1]["text"]
         assert client.get("/").status_code == 200
+        url = f"/api/conversations/{chat['conversation_id']}"
+        assert client.get(url, headers=h).json()
+        other = client.post("/api/eval/token", json={
+            "diet": "veg", "allergens": [], "city": "Pune", "budget": 500}).json()["token"]
+        assert client.get(url, headers={"Authorization": f"Bearer {other}"}).status_code == 404
 
 
 def test_busy_model_uses_backup(monkeypatch):

@@ -69,9 +69,8 @@ def user_chose(message: str, dish_id: str) -> bool:
     return any(w in message.lower() for w in words)
 
 
-async def chat(app, user, token, message):
+async def chat(app, user, token, message, state):
     """Yields events: tool calls as they happen, then the reply."""
-    state = sessions.setdefault(user.id, {"history": [], "pending": None})
     history, pending = state["history"], state["pending"]
     state["pending"] = None  # anything except yes cancels a pending preview
 

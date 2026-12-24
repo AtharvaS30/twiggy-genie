@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.exc import IntegrityError
 
-from app import agent, orders
+from app import agent, conversations, orders
 from app.auth import check_password, hash_password, issue_token, user_for_token
 from app.db import Session, User
 from app.mcp_server import BearerAuth, mcp
@@ -150,15 +150,34 @@ def cancel(order_id: int, user: User = Depends(current_user)):
 
 class Message(BaseModel):
     message: str = Field(min_length=1, max_length=1000)
+    conversation_id: str | None = None
 
 
 @app.post("/api/chat")
 def chat(body: Message, cred: HTTPAuthorizationCredentials = Depends(bearer),
          user: User = Depends(current_user)):
+    saved = conversations.load(user, body.conversation_id, body.message)
+
     async def stream():
-        async for event in agent.chat(app, user, cred.credentials, body.message):
-            yield json.dumps(event) + "\n"
+        yield json.dumps({"type": "conversation", "id": saved["id"]}) + "\n"
+        saved["messages"].append({"type": "user", "text": body.message})
+        try:
+            async for event in agent.chat(app, user, cred.credentials, body.message, saved):
+                saved["messages"].append(event)
+                yield json.dumps(event) + "\n"
+        finally:
+            conversations.save(user, saved)
     return StreamingResponse(stream(), media_type="application/x-ndjson")
+
+
+@app.get("/api/conversations")
+def conversation_list(user: User = Depends(current_user)):
+    return conversations.listing(user)
+
+
+@app.get("/api/conversations/{cid}")
+def conversation(cid: str, user: User = Depends(current_user)):
+    return conversations.load(user, cid)["messages"]
 
 
 @app.get("/")

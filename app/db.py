@@ -86,3 +86,14 @@ class Order(Base):
     total: Mapped[int]
     created_at: Mapped[float]
     cancelled: Mapped[bool] = mapped_column(default=False)
+
+
+class Conversation(Base):
+    __tablename__ = "conversations"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    title: Mapped[str]
+    messages: Mapped[list] = mapped_column(JSON)  # what the user sees
+    history: Mapped[list] = mapped_column(JSON)   # what the LLM sees
+    pending: Mapped[dict | None] = mapped_column(JSON)  # preview waiting for "yes"
+    updated_at: Mapped[float]
