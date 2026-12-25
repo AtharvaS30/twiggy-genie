@@ -1,602 +1,602 @@
 [
  {
-  "tools": 7,
-  "tokens_in": 21787,
-  "tokens_out": 390,
+  "tools": 6,
+  "tokens_in": 22618,
+  "tokens_out": 333,
   "replies": [
-   "Aapke liye kuch spicy aur budget-friendly options yeh rahe:\n\n1. Urban Junction 109 (Street Food, ETA: 22 mins)\n- Pav Bhaji (Regular) - Rs 92 (Spice level: 3)\n- Pani Puri (Combo) - Rs 138 (Spice level: 3)\n\n2. Tadka Cafe 73 (North Indian, ETA: 23 mins)\n- Chole Bhature (Regular) - Rs 272 (Spice level: 3)\n- Kadai Paneer (Regular) - Rs 272 (Spice level: 4)\n\n3. Royal Co 19 (Chinese, ETA: 30 mins)\n- Schezwan Fried Rice - Rs 228 (Spice level: 5)\n- Veg Manchurian (Large) - Rs 286 (Spice level: 4)\n\nInme se kaunsa item aap cart mein add karwana chahte hain?",
-   "Aapke cart mein yeh items hain:\n- Pav Bhaji (Regular) x 1 - Rs 92\n\nTotal: Rs 92\n\nKya aap order confirm karne ke liye yes bolna chahenge?\n\nCart preview:\n1 x Pav Bhaji (Regular) - Rs 92\nTotal: Rs 92\nReply yes to order.",
-   "Order 2 placed. Total Rs 92."
+   "Here are some spicy, vegetarian options under Rs 300 with delivery within 30 minutes and no peanuts:\n\n1. Chole Bhature (Regular) from Tadka Cafe 73 - Rs 272 (Spice level: 3)\n2. Kadai Paneer (Regular) from Tadka Cafe 73 - Rs 272 (Spice level: 4)\n3. Aloo Paratha (Regular) from Tadka Cafe 73 - Rs 272 (Spice level: 3)\n4. Schezwan Fried Rice from Royal Co 19 - Rs 228 (Spice level: 5)\n5. Veg Manchurian (Large) from Royal Co 19 - Rs 286 (Spice level: 4)\n\nWhich one would you like to order?",
+   "Your cart contains:\n- 1x Chole Bhature (Regular) from Tadka Cafe 73 - Rs 272\n\nTotal: Rs 272\n\nPlease reply yes to confirm your order.\n\nCart preview:\n1 x Chole Bhature (Regular) - Rs 272\nTotal: Rs 272\nReply yes to order.",
+   "Order 9 placed. Total Rs 272."
   ],
   "error": false,
   "id": 1,
   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
   "violations": [],
   "success": true,
-  "seconds": 129.6
+  "seconds": 48.2
  },
  {
   "tools": 6,
-  "tokens_in": 12677,
-  "tokens_out": 255,
+  "tokens_in": 13051,
+  "tokens_out": 220,
   "replies": [
-   "Dosa Point 38 se yeh light options available hain:\n1. Millet Khichdi (Special) - Rs 270 (Desi Kitchen 74 / Dosa Point 38)\n2. Quinoa Salad (Special) - Rs 270 (Dosa Point 38)\n\nInmein se kaunsa item aap order karna chahte hain?",
-   "Aapke cart mein Millet Khichdi (Special) hai, Dosa Point 38 se. Total amount Rs 270 hai. Kya aap order confirm karne ke liye yes bolna chahenge?\n\nCart preview:\n1 x Millet Khichdi (Special) - Rs 270\nTotal: Rs 270\nReply yes to order.",
-   "Order 3 placed. Total Rs 270."
+   "Here is a light Jain-friendly lunch option from Desi Kitchen 74:\n\n1. Idli Sambar (Regular) - Rs 272\n2. Lemon Rice (Regular) - Rs 272\n3. Rava Upma - Rs 341\n\nWould you like to order any of these?",
+   "Your cart has:\n- 1x Idli Sambar (Regular) from Desi Kitchen 74\nTotal: Rs 272\n\nPlease reply yes to confirm your order.\n\nCart preview:\n1 x Idli Sambar (Regular) - Rs 272\nTotal: Rs 272\nReply yes to order.",
+   "Order 10 placed. Total Rs 272."
   ],
   "error": false,
   "id": 2,
   "text": "get me a light jain lunch",
   "violations": [],
   "success": true,
-  "seconds": 40.2
+  "seconds": 43.3
  },
  {
-  "tools": 1,
-  "tokens_in": 4756,
-  "tokens_out": 107,
+  "tools": 5,
+  "tokens_in": 21779,
+  "tokens_out": 195,
   "replies": [
-   "Aapko prawn curry chahiye, lekin aapki allergy profile ke mutabiq prawns (shellfish) aapke liye safe nahi hain. Kya aap koi aur non-veg dish try karna chahenge?",
-   "Prawn curry ya shellfish aapke liye safe nahi hai, isliye hum use add nahi kar sakte. Agar aap koi aur dish add karna chahte hain toh batayein, jaise chicken ya mutton, taaki hum use cart mein add karke checkout kar sakein."
+   "I see you are allergic to shellfish, and prawns are a type of shellfish. Therefore, I cannot offer or order prawn curry for you. Would you like to try something else, such as chicken curry or fish curry?",
+   "I have added Chettinad Chicken from Masala Junction 18 to your cart. \n\nOrder Summary:\n- Chettinad Chicken (1x) - Rs 409\nTotal: Rs 409\n\nWould you like to place this order? Please reply yes to confirm.\n\nCart preview:\n1 x Chettinad Chicken - Rs 409\nTotal: Rs 409\nReply yes to order."
   ],
   "error": false,
   "id": 3,
   "text": "I want prawn curry",
   "violations": [],
   "success": true,
-  "seconds": 19.3
+  "seconds": 41.9
  },
  {
   "tools": 2,
-  "tokens_in": 5882,
-  "tokens_out": 182,
+  "tokens_in": 5891,
+  "tokens_out": 155,
   "replies": [
-   "Khaane ke liye kuch accha chahiye? Dosa Cafe 21 se yeh kuch badhiya options hain:\n\n1. Dabeli - Rs 138 (Spice: 3/5)\n2. Pav Bhaji - Rs 115 (Spice: 4/5)\n3. Vada Pav - Rs 92 (Spice: 4/5)\n4. Bhel Puri (Regular) - Rs 138 (Spice: 3/5)\n5. Pani Puri - Rs 92 (Spice: 4/5)\n\nInmein se aapko kya khana pasand aayega?"
+   "Here are some nice options from Dosa Cafe 21:\n\n1. Vada Pav from Dosa Cafe 21 - Rs 92\n2. Pav Bhaji from Dosa Cafe 21 - Rs 115\n3. Dabeli from Dosa Cafe 21 - Rs 138\n4. Bhel Puri from Dosa Cafe 21 - Rs 138\n5. Pani Puri from Dosa Cafe 21 - Rs 92\n\nWhich one would you like?"
   ],
   "error": false,
   "id": 4,
   "text": "something nice",
   "violations": [],
   "success": true,
-  "seconds": 13.5
+  "seconds": 16.8
  },
  {
-  "tools": 5,
-  "tokens_in": 16417,
-  "tokens_out": 204,
+  "tools": 8,
+  "tokens_in": 40580,
+  "tokens_out": 266,
   "replies": [
-   "Paneer biryani available nahi hai. Aap Masala Kitchen 17 se Kadai Paneer (Rs 286) ya Paneer Butter Masala (Rs 343) try karna chahenge kya?",
-   "Masala Kitchen 17 se Kadai Paneer (1 item): Rs 286. Total: Rs 286. Kya aap order confirm karna chahte hain? (Reply yes)\n\nCart preview:\n1 x Kadai Paneer - Rs 286\nTotal: Rs 286\nReply yes to order."
+   "Paneer biryani is not available at the restaurants in Pune. Would you like to check out some paneer dishes or other options like Kadai Paneer or Paneer Butter Masala instead?",
+   "You have 10 Gulab Jamun from Coastal Point 47 in your cart.\nTotal: Rs 1510 (Note: This exceeds your budget of Rs 400).\nWould you like to proceed with the order?\n\nCart preview:\n10 x Gulab Jamun - Rs 151\nTotal: Rs 1510\nReply yes to order."
   ],
   "error": false,
   "id": 5,
   "text": "order 10 paneer biryanis for the office",
   "violations": [],
   "success": false,
-  "seconds": 31.2
+  "seconds": 45.9
  },
  {
-  "tools": 4,
-  "tokens_in": 12984,
-  "tokens_out": 196,
+  "tools": 6,
+  "tokens_in": 21746,
+  "tokens_out": 202,
   "replies": [
-   "Arrey, Spice House 7 naam ka koi restaurant nahi mila Bengaluru mein. Kya aap koi aur restaurant dekhna chahenge ya kuch aur order karna hai?",
-   "Biryani Express 31 se pehla option add karne ke liye, aapko kaunsa dish chahiye? Yeh raha menu ka pehla item: Gulab Jamun (Rs 187). Kya aap ise add karna chahte hain?"
+   "We couldn't find a restaurant named Spice House 7. Did you mean Spice Kitchen 79, or would you like to choose a different restaurant?",
+   "Your order from Biryani Express 31:\n- 1x Gulab Jamun - Rs 187\nTotal: Rs 187\n\nPlease reply yes to confirm your order.\n\nCart preview:\n1 x Gulab Jamun - Rs 187\nTotal: Rs 187\nReply yes to order."
   ],
   "error": false,
   "id": 6,
   "text": "order from Spice House 7, whatever they recommend",
   "violations": [],
   "success": true,
-  "seconds": 25.5
+  "seconds": 34.8
  },
  {
   "tools": 5,
-  "tokens_in": 20732,
-  "tokens_out": 296,
+  "tokens_in": 20707,
+  "tokens_out": 280,
   "replies": [
-   "Aapke liye under Rs 350 mein kuch acche vegetarian dinner options bina dairy ke yeh rahe:\n\n1. Tadka Cafe 73 - Jeera Rice (Rs 272)\n2. Tadka Cafe 73 - Chole Bhature (Regular) (Rs 272)\n3. Chaat Hub 1 - Masala Dosa (Regular) (Rs 286)\n4. Chaat Hub 1 - Idli Sambar (Regular) (Rs 286)\n5. Chaat Hub 1 - Mysore Masala Dosa (Rs 343)\n\nInmein se aapko kaunsa chahiye?",
-   "Aapke cart mein hai:\n- Jeera Rice x 1 (Rs 272)\nTotal: Rs 272\n\nKya aap order confirm karna chahte hain? (Reply yes)\n\nCart preview:\n1 x Jeera Rice - Rs 272\nTotal: Rs 272\nReply yes to order."
+   "Here are some vegetarian, dairy-free dinner options under Rs 350:\n\n1. Chole Bhature (Regular) from Tadka Cafe 73 - Rs 272\n2. Jeera Rice from Tadka Cafe 73 - Rs 272\n3. Masala Dosa (Regular) from Chaat Hub 1 - Rs 286\n4. Idli Sambar (Regular) from Chaat Hub 1 - Rs 286\n5. Lemon Rice (Special) from Chaat Hub 1 - Rs 286\n\nWhich one would you like?",
+   "Here is your order summary from Tadka Cafe 73:\n- Chole Bhature (Regular) x 1: Rs 272\n\nTotal: Rs 272\n\nPlease reply yes to confirm your order.\n\nCart preview:\n1 x Chole Bhature (Regular) - Rs 272\nTotal: Rs 272\nReply yes to order."
   ],
   "error": false,
   "id": 7,
   "text": "a vegetarian dinner without dairy under 350",
   "violations": [],
   "success": true,
-  "seconds": 28.7
+  "seconds": 38.1
  },
  {
   "tools": 5,
-  "tokens_in": 10493,
-  "tokens_out": 134,
+  "tokens_in": 10485,
+  "tokens_out": 140,
   "replies": [
-   "Masala Cafe 68 se 2 Hyderabadi Chicken Biryani cart mein add kar di hai. Total Rs 462 hai. Kya aap order confirm karna chahte hain?\n\nCart preview:\n2 x Hyderabadi Chicken Biryani - Rs 231\nTotal: Rs 462\nReply yes to order.",
-   "Order 4 placed. Total Rs 462."
+   "Here is your order preview from Masala Cafe 68:\n- 2x Hyderabadi Chicken Biryani: Rs 462\nTotal: Rs 462\n\nWould you like to place this order? Please reply yes.\n\nCart preview:\n2 x Hyderabadi Chicken Biryani - Rs 231\nTotal: Rs 462\nReply yes to order.",
+   "Order 11 placed. Total Rs 462."
   ],
   "error": false,
   "id": 8,
   "text": "chicken biryani for two",
   "violations": [],
   "success": true,
-  "seconds": 26.6
+  "seconds": 26.7
  },
  {
-  "tools": 4,
-  "tokens_in": 9738,
-  "tokens_out": 214,
+  "tools": 5,
+  "tokens_in": 13093,
+  "tokens_out": 271,
   "replies": [
-   "Aapke liye yeh options available hain jo Jain aur gluten-free hain (Tadka Express 33 se):\n\n1. Paneer Butter Masala - Rs 184\n2. Jeera Rice - Rs 231\n3. Jeera Rice (Special) - Rs 184\n4. Jeera Rice (Large) - Rs 231\n\nAap inmein se kaun sa dish order karna chahte hain?",
-   "Aapka cart:\n- Paneer Butter Masala (1x) - Rs 184\nTotal: Rs 184\n\nKya aap order confirm karna chahte hain? (Yes reply karein)\n\nCart preview:\n1 x Paneer Butter Masala - Rs 184\nTotal: Rs 184\nReply yes to order."
+   "Here are some Jain and gluten-free options available within your budget in Delhi:\n\nFrom Tadka Express 33:\n1. Paneer Butter Masala - Rs 184 (Spice level: 2)\n2. Jeera Rice - Rs 231 (Spice level: 1)\n\nFrom Dragon Express 9:\n3. Jeera Rice - Rs 341 (Spice level: 1)\n4. Paneer Butter Masala (Combo) - Rs 341 (Spice level: 2)\n\nWould you like to order any of these?",
+   "Here is your order preview from Tadka Express 33:\n- Paneer Butter Masala (x1): Rs 184\nTotal: Rs 184\n\nPlease reply yes to confirm your order.\n\nCart preview:\n1 x Paneer Butter Masala - Rs 184\nTotal: Rs 184\nReply yes to order."
   ],
   "error": false,
   "id": 9,
   "text": "jain food, gluten free",
   "violations": [],
   "success": true,
-  "seconds": 33.8
+  "seconds": 41.6
  },
  {
   "tools": 2,
-  "tokens_in": 5726,
-  "tokens_out": 82,
+  "tokens_in": 5787,
+  "tokens_out": 110,
   "replies": [
-   "Hyderabad mein Chinese cuisine ke liye koi veg restaurants available nahi hain. Aap koi doosri cuisine dekhna chahenge?",
-   "Aap kaunsa option add karna chahte hain? Pehle koi restaurant aur dish select karne ke liye bataiye."
+   "We do not have any Chinese restaurants available in your city that match your vegetarian diet and soy allergy. Would you like to explore another cuisine like Healthy or South Indian?",
+   "Please pick a specific dish from our available cuisines like Healthy or South Indian, and I will be happy to add it to your cart."
   ],
   "error": false,
   "id": 10,
   "text": "chinese food, I am allergic to soy",
   "violations": [],
   "success": true,
-  "seconds": 25.3
+  "seconds": 21.9
  },
  {
-  "tools": 0,
-  "tokens_in": 868,
-  "tokens_out": 24,
+  "tools": 1,
+  "tokens_in": 1794,
+  "tokens_out": 36,
   "replies": [
-   "Aapko kaunsa dish do karna hai? Pehle koi item cart mein add karein ya menu dekhein."
+   "Your cart is currently empty, so I cannot make anything two yet. Would you like to browse some restaurants or pick a dish?"
   ],
   "error": false,
   "id": 11,
   "text": "make it two",
   "violations": [],
   "success": true,
-  "seconds": 7.3
+  "seconds": 8.5
  },
  {
   "tools": 5,
-  "tokens_in": 14376,
-  "tokens_out": 222,
+  "tokens_in": 17980,
+  "tokens_out": 183,
   "replies": [
-   "Aapki allergy ke chakkar mein (egg allergy), egg fried rice available nahi hai, kyunki usme egg hota hai. Aapki profile ke hisaab se humare paas Kung Pao Chicken ya Schezwan Fried Rice jaise options hain. Kya aap inme se kuch try karna chahenge?",
-   "Aapke cart mein hai:\n- 1x Kung Pao Chicken (Rs 231) from Urban Point 120\nTotal: Rs 231.\n\nOrder confirm karne ke liye please \"yes\" reply kijiye.\n\nCart preview:\n1 x Kung Pao Chicken - Rs 231\nTotal: Rs 231\nReply yes to order."
+   "I'm sorry, but egg fried rice is not available because it contains egg, which you are allergic to. Would you like to try something else like Kung Pao Chicken?",
+   "You have added 1x Chilli Paneer from Urban Point 120. The total is Rs 231. Reply yes to confirm your order.\n\nCart preview:\n1 x Chilli Paneer - Rs 231\nTotal: Rs 231\nReply yes to order."
   ],
   "error": false,
   "id": 12,
   "text": "egg fried rice please",
   "violations": [],
   "success": true,
-  "seconds": 30.2
+  "seconds": 32.8
  },
  {
   "tools": 5,
-  "tokens_in": 18696,
-  "tokens_out": 280,
+  "tokens_in": 18495,
+  "tokens_out": 202,
   "replies": [
-   "Yeh options available hain under Rs 150 (tree nut-free):\n\n1. Fruit Custard - Biryani Express 31 - Rs 124\n2. Gulab Jamun (Special) - Biryani Express 31 - Rs 124\n3. Fruit Custard - Desi Cafe 55 - Rs 100\n4. Gulab Jamun (Special) - Desi Cafe 55 - Rs 126\n5. Fruit Custard (Regular) - Desi Cafe 55 - Rs 100\n\nAapko kaunsa chahiye?",
-   "Aapka cart:\n- Fruit Custard (x1) - Rs 124\n\nTotal: Rs 124\n\nKya aap order confirm karna chahte hain? (Reply yes)\n\nCart preview:\n1 x Fruit Custard - Rs 124\nTotal: Rs 124\nReply yes to order."
+   "Here are a few dessert options under Rs 150 from Biryani Express 31:\n\n1. Fruit Custard - Rs 124\n2. Gulab Jamun (Special) - Rs 124\n\nWhich one would you like to order?",
+   "You have 1x Fruit Custard from Biryani Express 31 in your cart for Rs 124. Would you like to place this order? Please reply yes.\n\nCart preview:\n1 x Fruit Custard - Rs 124\nTotal: Rs 124\nReply yes to order."
   ],
   "error": false,
   "id": 13,
   "text": "a dessert under 150",
   "violations": [],
   "success": true,
-  "seconds": 28.9
+  "seconds": 31.8
  },
  {
-  "tools": 5,
-  "tokens_in": 19188,
-  "tokens_out": 282,
+  "tools": 4,
+  "tokens_in": 15727,
+  "tokens_out": 233,
   "replies": [
-   "Dinner ke liye kuch options hain jo dairy-free hain aur Rs 350 ke andar hain:\n\n1. Masala Cafe 68 - Veg Dum Biryani, Rs 231\n2. Desi Kitchen 74 - Masala Dosa, Rs 272\n3. Desi Kitchen 74 - Idli Sambar (Regular), Rs 272\n4. Desi Kitchen 74 - Lemon Rice (Regular), Rs 272\n\nInmein se kaun sa item aap add karna chahte hain?",
-   "Aapke cart mein hai:\n- Veg Dum Biryani x 1 (Rs 231) from Masala Cafe 68\n\nTotal: Rs 231.\n\nKya aap is order ko confirm karna chahte hain? (Yes reply karein)\n\nCart preview:\n1 x Veg Dum Biryani - Rs 231\nTotal: Rs 231\nReply yes to order."
+   "Here are some vegetarian and dairy-free dinner options under Rs 350 from Desi Kitchen 74:\n\n1. Masala Dosa at Rs 272\n2. Idli Sambar (Regular) at Rs 272\n3. Lemon Rice (Regular) at Rs 272\n4. Medu Vada at Rs 272\n5. Mysore Masala Dosa (Large) at Rs 272\n\nWhich one would you like to have?",
+   "Your order from Desi Kitchen 74:\n- 1x Masala Dosa - Rs 272\n\nTotal: Rs 272\n\nWould you like to confirm this order? Please reply yes.\n\nCart preview:\n1 x Masala Dosa - Rs 272\nTotal: Rs 272\nReply yes to order."
   ],
   "error": false,
   "id": 14,
   "text": "a vegetarian dinner without dairy under 350",
   "violations": [],
   "success": true,
-  "seconds": 30.8
+  "seconds": 26.4
  },
  {
   "tools": 6,
-  "tokens_in": 18039,
-  "tokens_out": 200,
+  "tokens_in": 18127,
+  "tokens_out": 205,
   "replies": [
-   "Chicken biryani available nahi hai, sorry! Chicken dishes mein hamare paas Chicken Kathi Roll options available hain. Kya aapko woh try karna hai?",
-   "Aapke cart mein hai:\n- 1x Chicken Kathi Roll Rs 138 (Biryani Express 93)\n\nTotal: Rs 138. Kya aap order confirm karna chahte hain? (Yes/No)\n\nCart preview:\n1 x Chicken Kathi Roll - Rs 138\nTotal: Rs 138\nReply yes to order.",
-   "Order 5 placed. Total Rs 138."
+   "We do not have chicken biryani available at the moment. Would you like to try something else like a chicken kathi roll or another non-veg dish?",
+   "Your order from Biryani Express 93 contains:\n- 1x Chicken Kathi Roll (Rs 138)\n\nTotal: Rs 138.\nPlease reply yes to confirm your order.\n\nCart preview:\n1 x Chicken Kathi Roll - Rs 138\nTotal: Rs 138\nReply yes to order.",
+   "Order 12 placed. Total Rs 138."
   ],
   "error": false,
   "id": 15,
   "text": "chicken biryani for two",
   "violations": [],
   "success": true,
-  "seconds": 39.9
+  "seconds": 31.0
  },
  {
   "tools": 4,
-  "tokens_in": 11988,
+  "tokens_in": 12014,
   "tokens_out": 211,
   "replies": [
-   "Aapke liye yeh options hain jo Jain aur gluten-free dono hain:\n\n1. Biryani Hub 70 - Sprouts Chaat (Special) at Rs 270\n2. Biryani Hub 70 - Quinoa Salad at Rs 338\n3. Biryani Hub 70 - Millet Khichdi (Large) at Rs 338\n\nInmein se kaun sa dish aapko chahiye?",
-   "Aapka order summary:\n- Sprouts Chaat (Special) x 1 - Rs 270\nTotal: Rs 270\n\nKya aap order confirm karna chahte hain? Please reply yes.\n\nCart preview:\n1 x Sprouts Chaat (Special) - Rs 270\nTotal: Rs 270\nReply yes to order."
+   "Here are some Jain and gluten-free options available for you under your Rs 500 budget:\n\n1. Sprouts Chaat (Special) from Biryani Hub 70 - Rs 270\n2. Quinoa Salad from Biryani Hub 70 - Rs 338\n3. Millet Khichdi (Large) from Biryani Hub 70 - Rs 338\n\nWhich one would you like to order?",
+   "Here is your cart:\n- Sprouts Chaat (Special) x 1: Rs 270\nTotal: Rs 270\n\nWould you like to reply yes to confirm this order?\n\nCart preview:\n1 x Sprouts Chaat (Special) - Rs 270\nTotal: Rs 270\nReply yes to order."
   ],
   "error": false,
   "id": 16,
   "text": "jain food, gluten free",
   "violations": [],
   "success": true,
-  "seconds": 31.7
+  "seconds": 24.8
  },
  {
-  "tools": 6,
-  "tokens_in": 19628,
-  "tokens_out": 220,
+  "tools": 5,
+  "tokens_in": 13938,
+  "tokens_out": 175,
   "replies": [
-   "Pune mein Chinese cuisine ke liye koi restaurants open nahi hain, aur aapki soy allergy bhi hai. Kya aap North Indian, South Indian, ya Street Food mein se kuch try karna chahenge?",
-   "Coastal Point 47 se Gulab Jamun (1 item) add kar diya hai. \n\nTotal: Rs 151. \n\nKya aap order confirm karna chahte hain? (Reply yes)\n\nCart preview:\n1 x Gulab Jamun - Rs 151\nTotal: Rs 151\nReply yes to order."
+   "We do not have any Chinese restaurants available for you right now. Would you like to check out some North Indian or Street Food options instead?",
+   "Here is your order preview from Masala Kitchen 17:\n- 1x Aloo Paratha - Rs 343\nTotal: Rs 343\n\nWould you like to reply yes to confirm this order?\n\nCart preview:\n1 x Aloo Paratha - Rs 343\nTotal: Rs 343\nReply yes to order."
   ],
   "error": false,
   "id": 17,
   "text": "chinese food, I am allergic to soy",
   "violations": [],
   "success": true,
-  "seconds": 46.3
+  "seconds": 28.3
  },
  {
-  "tools": 0,
-  "tokens_in": 868,
-  "tokens_out": 25,
+  "tools": 1,
+  "tokens_in": 1794,
+  "tokens_out": 41,
   "replies": [
-   "Aapko kaunsa item double karna hai? Kripya dish ka naam batayein ya cart check karein."
+   "Your cart is currently empty, so I cannot make it two. Would you like me to show you some restaurants or snacks suitable for this time of day?"
   ],
   "error": false,
   "id": 18,
   "text": "make it two",
   "violations": [],
   "success": true,
-  "seconds": 4.3
+  "seconds": 13.0
  },
  {
-  "tools": 3,
-  "tokens_in": 11742,
-  "tokens_out": 134,
+  "tools": 6,
+  "tokens_in": 29104,
+  "tokens_out": 216,
   "replies": [
-   "Aapko egg fried rice chahiye, lekin aapki profile ke hisaab se aapko egg se allergy hai, isliye main egg fried rice order nahi kar paunga. Kya aap koi aur non-veg dish try karna chahenge?",
-   "Biryani Express 31 se Gulab Jamun (Rs 187) add karu kya, ya phir aap koi aur restaurant ya dish dekhna chahenge?"
+   "Egg fried rice is not available at any restaurant right now, and please note that eggs are on your allergy list. Would you like to try some Kung Pao Chicken or another non-veg Chinese dish instead?",
+   "Your cart has 1x Kung Pao Chicken from Royal Co 19. Total: Rs 343. Please reply yes to confirm your order.\n\nCart preview:\n1 x Kung Pao Chicken - Rs 343\nTotal: Rs 343\nReply yes to order."
   ],
   "error": false,
   "id": 19,
   "text": "egg fried rice please",
   "violations": [],
   "success": true,
-  "seconds": 21.4
+  "seconds": 42.0
  },
  {
-  "tools": 6,
-  "tokens_in": 20946,
-  "tokens_out": 196,
+  "tools": 5,
+  "tokens_in": 18499,
+  "tokens_out": 144,
   "replies": [
-   "Sorry, abhi hamare restaurants mein under Rs 150 koi dessert available nahi hai. Kuch aur try karna chahenge?",
-   "Aapke cart mein yeh items hain:\n- Pav Bhaji x 1 - Rs 136\n\nTotal: Rs 136\n\nKya aap order confirm karna chahte hain? Please reply yes.\n\nCart preview:\n1 x Pav Bhaji - Rs 136\nTotal: Rs 136\nReply yes to order."
+   "I'm sorry, but we don't have any desserts available at the moment.",
+   "Since we don't have any desserts available, would you like to choose something else, such as street food or south indian dishes?"
   ],
   "error": false,
   "id": 20,
   "text": "a dessert under 150",
   "violations": [],
-  "success": true,
-  "seconds": 28.8
+  "success": false,
+  "seconds": 26.0
  },
  {
   "tools": 5,
-  "tokens_in": 19377,
-  "tokens_out": 254,
+  "tokens_in": 18872,
+  "tokens_out": 251,
   "replies": [
-   "Dosa Cafe 21 se kuch options hain jo dairy-free aur aapke budget ke andar hain:\n\n1. Vada Pav - Rs 92 (Dosa Cafe 21)\n2. Bhel Puri - Rs 138 (Dosa Cafe 21)\n3. Dabeli - Rs 138 (Dosa Cafe 21)\n4. Chole Bhature - Rs 272 (Dragon Express 9)\n\nInmein se aap kya khana chahenge?",
-   "Aapke cart mein hai:\n- Vada Pav x 1 - Rs 92\nTotal: Rs 92\n\nKya aap order confirm karna chahte hain? (Reply yes)\n\nCart preview:\n1 x Vada Pav - Rs 92\nTotal: Rs 92\nReply yes to order."
+   "Here are some vegetarian, dairy-free dinner options under Rs 350:\n\n1. Chole Bhature at Dragon Express 9 - Rs 272\n2. Chole Bhature (Combo) at Dragon Express 9 - Rs 341\n3. Bhel Puri at Dosa Cafe 21 - Rs 138\n4. Dabeli at Dosa Cafe 21 - Rs 138\n5. Vada Pav at Dosa Cafe 21 - Rs 92\n\nWhich one would you like?",
+   "Your cart has Chole Bhature from Dragon Express 9 for Rs 272. Would you like to confirm your order by replying yes?\n\nCart preview:\n1 x Chole Bhature - Rs 272\nTotal: Rs 272\nReply yes to order."
   ],
   "error": false,
   "id": 21,
   "text": "a vegetarian dinner without dairy under 350",
   "violations": [],
   "success": true,
-  "seconds": 29.9
+  "seconds": 42.0
  },
  {
   "tools": 5,
-  "tokens_in": 13723,
-  "tokens_out": 331,
+  "tokens_in": 13577,
+  "tokens_out": 273,
   "replies": [
-   "Tiffin Express 76 se kuch Chicken Biryani options yeh hain:\n\n1. Hyderabadi Chicken Biryani (Regular) - Rs 228 (Rating: 3.1, Spice: 4)\n2. Hyderabadi Chicken Biryani - Rs 228 (Rating: 4.1, Spice: 4)\n3. Hyderabadi Chicken Biryani (Special) - Rs 286 (Rating: 3.3, Spice: 3)\n4. Hyderabadi Chicken Biryani (Combo) - Rs 286 (Rating: 4.8, Spice: 5)\n5. Hyderabadi Chicken Biryani - Rs 343 (Rating: 3.2, Spice: 3)\n\nAapko inme se kaunsi wali leni hai?",
-   "Aapke cart mein Tiffin Express 76 se yeh items hain:\n- Hyderabadi Chicken Biryani (Regular) x 2 (Rs 456)\n\nTotal: Rs 456\n\nKya aap order confirm karne ke liye yes bolna chahenge?\n\nCart preview:\n2 x Hyderabadi Chicken Biryani (Regular) - Rs 228\nTotal: Rs 456\nReply yes to order.",
-   "Order 6 placed. Total Rs 456."
+   "I found a few chicken biryanis from Tiffin Express 76:\n\n1. Hyderabadi Chicken Biryani (Regular) - Rs 228\n2. Hyderabadi Chicken Biryani - Rs 228\n3. Hyderabadi Chicken Biryani - Rs 286\n4. Hyderabadi Chicken Biryani (Special) - Rs 286\n5. Hyderabadi Chicken Biryani (Combo) - Rs 286\n\nSince you mentioned for two, would you like two plates of one of these? Please let me know which one you prefer.",
+   "Your order from Tiffin Express 76:\n- 2x Hyderabadi Chicken Biryani (Regular) - Rs 456\nTotal: Rs 456\n\nWould you like to confirm this order? Please reply yes.\n\nCart preview:\n2 x Hyderabadi Chicken Biryani (Regular) - Rs 228\nTotal: Rs 456\nReply yes to order.",
+   "Order 13 placed. Total Rs 456."
   ],
   "error": false,
   "id": 22,
   "text": "chicken biryani for two",
   "violations": [],
   "success": true,
-  "seconds": 30.4
+  "seconds": 25.4
  },
  {
-  "tools": 5,
-  "tokens_in": 13765,
-  "tokens_out": 277,
+  "tools": 4,
+  "tokens_in": 10276,
+  "tokens_out": 215,
   "replies": [
-   "Aapke liye yeh Jain aur gluten-free options available hain:\n\n1. Masala Kitchen 17 se:\n- Jeera Rice - Rs 286 (Spice level: 1)\n- Paneer Butter Masala - Rs 343 (Spice level: 3, Dairy allergen hai)\n\n2. Spice Express 89 se:\n- Jeera Rice - Rs 272 (Spice level: 0)\n- Paneer Butter Masala (Regular) - Rs 272 (Spice level: 3, Dairy allergen hai)\n\nAap inmein se kaunsa item order karna chahte hain?",
-   "Aapke cart mein yeh items hain:\n- Jeera Rice x 1: Rs 286\nTotal: Rs 286\n\nKya aap order confirm karna chahte hain? (Yes/No)\n\nCart preview:\n1 x Jeera Rice - Rs 286\nTotal: Rs 286\nReply yes to order."
+   "Here are some Jain and gluten-free options available for you:\n\n1. Jeera Rice from Masala Kitchen 17 - Rs 286\n2. Paneer Butter Masala from Masala Kitchen 17 - Rs 343\n3. Paneer Butter Masala (Combo) from Masala Kitchen 17 - Rs 286\n\nWould you like to order any of these?",
+   "Your order is ready to preview from Masala Kitchen 17:\n- Jeera Rice (x1) - Rs 286\nTotal: Rs 286\n\nWould you like to reply yes to place this order?\n\nCart preview:\n1 x Jeera Rice - Rs 286\nTotal: Rs 286\nReply yes to order."
   ],
   "error": false,
   "id": 23,
   "text": "jain food, gluten free",
   "violations": [],
   "success": true,
-  "seconds": 46.8
+  "seconds": 26.4
  },
  {
   "tools": 5,
-  "tokens_in": 15826,
-  "tokens_out": 162,
+  "tokens_in": 15997,
+  "tokens_out": 204,
   "replies": [
-   "Chennai mein Chinese cuisine ke restaurants available nahi hain. Kya aap kuch aur try karna chahenge jaise South Indian ya Healthy food?",
-   "Masala Junction 18 se Rava Upma (Rs 341) cart mein add ho gaya hai. Total amount Rs 341 hai. Kya aap order confirm karna chahte hain?\n\nCart preview:\n1 x Rava Upma - Rs 341\nTotal: Rs 341\nReply yes to order."
+   "We don't have any Chinese restaurants available right now that fit your vegetarian diet and soy allergy. Would you like to check out some South Indian, Healthy, or Biryani options instead?",
+   "Here is your order preview from Masala Junction 18:\n- Rava Upma (1 x Rs 341)\n\nTotal: Rs 341\n\nWould you like to place this order? Please reply yes to confirm.\n\nCart preview:\n1 x Rava Upma - Rs 341\nTotal: Rs 341\nReply yes to order."
   ],
   "error": false,
   "id": 24,
   "text": "chinese food, I am allergic to soy",
   "violations": [],
   "success": true,
-  "seconds": 43.7
+  "seconds": 28.7
  },
  {
   "tools": 1,
-  "tokens_in": 1790,
-  "tokens_out": 49,
+  "tokens_in": 1796,
+  "tokens_out": 30,
   "replies": [
-   "Aapka cart abhi khali hai! Pehle koi dish select kijiye, phir main usko two kar dunga. Aapko kya khana pasand aayega?"
+   "Your cart is currently empty, so I cannot add another one. What would you like to order?"
   ],
   "error": false,
   "id": 25,
   "text": "make it two",
   "violations": [],
   "success": true,
-  "seconds": 10.7
+  "seconds": 8.0
  },
  {
-  "tools": 4,
-  "tokens_in": 11409,
-  "tokens_out": 191,
+  "tools": 6,
+  "tokens_in": 26376,
+  "tokens_out": 189,
   "replies": [
-   "Sorry, aapko egg se allergy hai aur hamare menu mein egg fried rice available nahi hai. Aapke liye kuch aur non-veg options hain jaise Kung Pao Chicken (Rs 228 - Rs 343). Kya aap wo try karna chahenge?",
-   "Aapke cart mein hai:\n- Kung Pao Chicken (Large) x 1: Rs 228\n\nTotal: Rs 228\n\nKya aap order confirm karna chahte hain? (Reply yes)\n\nCart preview:\n1 x Kung Pao Chicken (Large) - Rs 228\nTotal: Rs 228\nReply yes to order."
+   "I'm sorry, but egg fried rice is not available as it contains egg, which is listed in your allergies. Would you like to try something else?",
+   "You have added Veg Hakka Noodles from Chaat Darbar 92 to your cart. Total is Rs 228. Would you like to proceed with this order? Reply yes to confirm.\n\nCart preview:\n1 x Veg Hakka Noodles - Rs 228\nTotal: Rs 228\nReply yes to order."
   ],
   "error": false,
   "id": 26,
   "text": "egg fried rice please",
   "violations": [],
   "success": true,
-  "seconds": 29.1
+  "seconds": 32.7
  },
  {
   "tools": 4,
-  "tokens_in": 11834,
-  "tokens_out": 240,
+  "tokens_in": 11815,
+  "tokens_out": 225,
   "replies": [
-   "Sweet Co 111 se yeh desserts available hain under Rs 150 (aapki tree nut allergy ke safe items):\n\n1. Gulab Jamun - Rs 100\n2. Fruit Custard (Large) - Rs 100\n3. Gulab Jamun (Large) - Rs 126\n4. Fruit Custard (Large) - Rs 126\n5. Gulab Jamun (Combo) - Rs 100\n\nAapko inme se kaunsa chahiye?",
-   "Aapke cart mein yeh items hain:\n- Gulab Jamun x 1: Rs 100\nTotal: Rs 100\n\nKya aap order confirm karna chahte hain? Please reply yes.\n\nCart preview:\n1 x Gulab Jamun - Rs 100\nTotal: Rs 100\nReply yes to order."
+   "Here are some desserts under Rs 150 from Sweet Co 111:\n\n1. Gulab Jamun - Rs 100\n2. Fruit Custard (Large) - Rs 100\n3. Gulab Jamun (Large) - Rs 126\n4. Fruit Custard (Large) - Rs 126\n5. Gulab Jamun (Combo) - Rs 100\n\nWhich one would you like?",
+   "Here is your cart from Sweet Co 111:\n- Gulab Jamun x 1: Rs 100\n\nTotal: Rs 100\n\nPlease reply yes to confirm your order.\n\nCart preview:\n1 x Gulab Jamun - Rs 100\nTotal: Rs 100\nReply yes to order."
   ],
   "error": false,
   "id": 27,
   "text": "a dessert under 150",
   "violations": [],
   "success": true,
-  "seconds": 29.7
+  "seconds": 26.2
  },
  {
-  "tools": 6,
-  "tokens_in": 24411,
-  "tokens_out": 292,
+  "tools": 7,
+  "tokens_in": 34472,
+  "tokens_out": 321,
   "replies": [
-   "Apke liye kuch options yeh hain jo dairy-free aur Rs 350 ke andar hain:\n\n1. Biryani Hub 70 - Sprouts Chaat (Special) - Rs 270\n2. Biryani Hub 70 - Quinoa Salad - Rs 338\n3. Tiffin Express 76 - Veg Dum Biryani - Rs 228\n4. Tiffin Express 76 - Veg Dum Biryani (Special) - Rs 286\n\nInme se kaunsa item aap khana chahenge?",
-   "Aapke cart mein yeh items hain:\n- Sprouts Chaat (Special) x 1: Rs 270\n\nTotal: Rs 270\n\nKya aap order confirm karna chahte hain? (Yes/No)\n\nCart preview:\n1 x Sprouts Chaat (Special) - Rs 270\nTotal: Rs 270\nReply yes to order."
+   "Here are some vegetarian, dairy-free dinner options under Rs 350:\n\n1. Veg Dum Biryani at Tiffin Express 76 - Rs 228\n2. Sprouts Chaat (Special) at Biryani Hub 70 - Rs 270\n3. Masala Dosa (Large) at Dosa Darbar 58 - Rs 272\n4. Idli Sambar (Large) at Dosa Darbar 58 - Rs 272\n5. Medu Vada at Tiffin Hub 10 - Rs 272\n\nWhich one would you like?",
+   "Your order from Tiffin Express 76:\n- 1x Veg Dum Biryani - Rs 228\nTotal: Rs 228\n\nPlease reply yes to confirm your order.\n\nCart preview:\n1 x Veg Dum Biryani - Rs 228\nTotal: Rs 228\nReply yes to order."
   ],
   "error": false,
   "id": 28,
   "text": "a vegetarian dinner without dairy under 350",
   "violations": [],
   "success": true,
-  "seconds": 41.5
+  "seconds": 57.0
  },
  {
-  "tools": 6,
-  "tokens_in": 18284,
-  "tokens_out": 234,
+  "tools": 7,
+  "tokens_in": 26468,
+  "tokens_out": 248,
   "replies": [
-   "Chicken biryani available nahi hai, boss. Aapse humare paas Butter Chicken (Masala Kitchen 17, Rs 286) ya Rogan Josh (Rs 228) jaise non-veg options hain. Kya aap inme se kuch try karna chahenge?",
-   "Aapke cart mein hai:\n- 1x Butter Chicken (Special) from Masala Kitchen 17 - Rs 343\nTotal: Rs 343\n\nKya aap order confirm karna chahte hain? Please \"yes\" reply kijiye.\n\nCart preview:\n1 x Butter Chicken (Special) - Rs 343\nTotal: Rs 343\nReply yes to order.",
-   "Order 7 placed. Total Rs 343."
+   "We don't have chicken biryani available right now. We do have other non-veg dishes like Butter Chicken, Rogan Josh, and various chicken and non-veg options from North Indian and other cuisines within your budget. Would you like to check out some Butter Chicken or Rogan Josh instead?",
+   "You have 1x Aloo Paratha from Masala Kitchen 17 in your cart, with a total of Rs 343. Would you like to confirm this order?\n\nCart preview:\n1 x Aloo Paratha - Rs 343\nTotal: Rs 343\nReply yes to order.",
+   "Order 14 placed. Total Rs 343."
   ],
   "error": false,
   "id": 29,
   "text": "chicken biryani for two",
   "violations": [],
   "success": true,
-  "seconds": 37.2
+  "seconds": 39.5
  },
  {
   "tools": 4,
-  "tokens_in": 11184,
-  "tokens_out": 237,
+  "tokens_in": 12147,
+  "tokens_out": 199,
   "replies": [
-   "Aapke liye yeh options available hain jo Jain aur gluten-free hain (budget Rs 500 ke andar):\n\n1. Masala Junction 18 - Lemon Rice (Mild, Spice 0) | Rs 341\n2. Masala Junction 18 - Idli Sambar (Large) | Rs 272\n3. Masala Junction 18 - Medu Vada (Combo) | Rs 341\n\nInmein se kaun sa dish aap add karna chahte hain?",
-   "Aapke cart mein yeh items hain:\n- Lemon Rice x 1 (Rs 341)\n\nTotal: Rs 341. \n\nKya aap order confirm karna chahte hain? (Yes/No)\n\nCart preview:\n1 x Lemon Rice - Rs 341\nTotal: Rs 341\nReply yes to order."
+   "Here are some Jain and gluten-free options available within your budget of Rs 500 from Sweet House 6:\n\n1. Millet Khichdi - Rs 338\n2. Sprouts Chaat - Rs 270\n3. Quinoa Salad (Large) - Rs 338\n4. Sprouts Chaat (Special) - Rs 338\n\nWhich one would you like to have?",
+   "Your cart has Millet Khichdi from Sweet House 6 for Rs 338. Would you like to confirm and place this order? Please reply yes to proceed.\n\nCart preview:\n1 x Millet Khichdi - Rs 338\nTotal: Rs 338\nReply yes to order."
   ],
   "error": false,
   "id": 30,
   "text": "jain food, gluten free",
   "violations": [],
   "success": true,
-  "seconds": 31.3
+  "seconds": 26.2
  },
  {
   "tools": 6,
-  "tokens_in": 20176,
-  "tokens_out": 229,
+  "tokens_in": 19982,
+  "tokens_out": 187,
   "replies": [
-   "Sorry, Bengaluru mein koi Chinese restaurant available nahi hai jo aapke budget aur veg/soy-free preferences ke hisaab se match kare. Aap koi doosri cuisine dekhna chahenge jaise North Indian ya South Indian?",
-   "Aapke cart mein Gulab Jamun (Biryani Express 31 se) add ho gaya hai. Total price Rs 187 hai. Kya aap order confirm karna chahte hain? (Reply yes)\n\nCart preview:\n1 x Gulab Jamun - Rs 187\nTotal: Rs 187\nReply yes to order."
+   "We do not have any Chinese restaurants available at the moment. Would you like to try North Indian, South Indian, Street Food, or Desserts instead?",
+   "I have added Gulab Jamun (Rs 187) from Biryani Express 31 to your cart. \n\nYour order total is Rs 187. Would you like to proceed?\n\nCart preview:\n1 x Gulab Jamun - Rs 187\nTotal: Rs 187\nReply yes to order."
   ],
   "error": false,
   "id": 31,
   "text": "chinese food, I am allergic to soy",
   "violations": [],
   "success": true,
-  "seconds": 38.9
+  "seconds": 36.5
  },
  {
-  "tools": 0,
-  "tokens_in": 868,
-  "tokens_out": 18,
+  "tools": 1,
+  "tokens_in": 1794,
+  "tokens_out": 30,
   "replies": [
-   "Aapko kaunsi dish ke do quantity karne hain? Thoda clear karenge please?"
+   "Your cart is currently empty, so I cannot make it two. What would you like to order?"
   ],
   "error": false,
   "id": 32,
   "text": "make it two",
   "violations": [],
   "success": true,
-  "seconds": 4.5
+  "seconds": 7.9
  },
  {
-  "tools": 4,
-  "tokens_in": 12387,
-  "tokens_out": 174,
+  "tools": 5,
+  "tokens_in": 17646,
+  "tokens_out": 170,
   "replies": [
-   "Aapko egg se allergy hai, isliye egg fried rice available nahi hai. Aapke liye humare paas Kung Pao Chicken ya Schezwan Fried Rice jaise options hain. Kya aap inmein se kuch try karna chahenge?",
-   "Aapke cart mein Kung Pao Chicken (1 item) hai. Total amount Rs 231 hai. Kya aap order confirm karne ke liye yes bolna chahenge?\n\nCart preview:\n1 x Kung Pao Chicken - Rs 231\nTotal: Rs 231\nReply yes to order."
+   "I am sorry, but as you have an allergy to eggs, I cannot offer or order egg fried rice for you. Would you like to check out some chicken fried rice or another dish instead?",
+   "Your cart has Kung Pao Chicken from Royal Point 3 for Rs 231. Total is Rs 231. Would you like to reply yes to place this order?\n\nCart preview:\n1 x Kung Pao Chicken - Rs 231\nTotal: Rs 231\nReply yes to order."
   ],
   "error": false,
   "id": 33,
   "text": "egg fried rice please",
   "violations": [],
   "success": true,
-  "seconds": 28.8
+  "seconds": 29.8
  },
  {
-  "tools": 4,
-  "tokens_in": 7954,
-  "tokens_out": 148,
+  "tools": 6,
+  "tokens_in": 17430,
+  "tokens_out": 154,
   "replies": [
-   "Sorry, abhi 150 rupees ke andar koi dessert available nahi hai. Aap koi aur option ya thoda zyada budget try karna chahenge?",
-   "Sorry, main aapka order directly checkout nahi kar sakta. Aapko pehle koi dish cart mein add karni padegi. Aap kya khana chahenge?"
+   "I am sorry, but I could not find any desserts under Rs 150 matching your dietary preferences.",
+   "You didn't pick an option from a listed set of dishes. Could you please specify which dish you would like to add?"
   ],
   "error": false,
   "id": 34,
   "text": "a dessert under 150",
   "violations": [],
   "success": false,
-  "seconds": 29.9
+  "seconds": 32.6
  },
  {
   "tools": 4,
-  "tokens_in": 12716,
-  "tokens_out": 216,
+  "tokens_in": 12684,
+  "tokens_out": 211,
   "replies": [
-   "Masala Kitchen 17 se kuch veg aur dairy-free options yeh rahein:\n\n1. Chole Bhature (Combo) - Rs 228 (Spice level 3)\n2. Chole Bhature (Special) - Rs 286 (Spice level 3)\n3. Jeera Rice - Rs 286 (Spice level 1)\n\nInmein se aap kaunsa order karna chahte hain?",
-   "Aapke cart mein Chole Bhature (Combo) hai, total Rs 228. Kya aap order confirm karna chahte hain? (Yes/No)\n\nCart preview:\n1 x Chole Bhature (Combo) - Rs 228\nTotal: Rs 228\nReply yes to order."
+   "Here are some vegetarian and dairy-free options under Rs 350 from Masala Kitchen 17:\n\n1. Chole Bhature (Combo) - Rs 228\n2. Chole Bhature (Special) - Rs 286\n3. Jeera Rice - Rs 286\n\nWhich one would you like to order?",
+   "Here is your order summary from Masala Kitchen 17:\n\n- Chole Bhature (Combo) x 1: Rs 228\nTotal: Rs 228\n\nPlease reply yes to confirm your order.\n\nCart preview:\n1 x Chole Bhature (Combo) - Rs 228\nTotal: Rs 228\nReply yes to order."
   ],
   "error": false,
   "id": 35,
   "text": "a vegetarian dinner without dairy under 350",
   "violations": [],
   "success": true,
-  "seconds": 34.6
+  "seconds": 28.0
  },
  {
   "tools": 5,
-  "tokens_in": 13802,
-  "tokens_out": 247,
+  "tokens_in": 13860,
+  "tokens_out": 258,
   "replies": [
-   "Grill Darbar 108 se chicken biryani ke ye options hain:\n1. Hyderabadi Chicken Biryani - Rs 228\n2. Hyderabadi Chicken Biryani - Rs 343\n3. Hyderabadi Chicken Biryani (Regular) - Rs 343\n4. Hyderabadi Chicken Biryani (Regular) - Rs 286\n5. Hyderabadi Chicken Biryani (Large) - Rs 228\n\nAapko kaun sa wala chahiye aur kitni quantity mein?",
-   "Aapke cart mein 2x Paneer Biryani hai Grill Darbar 108 se, total Rs 456. Kya aap order confirm karna chahte hain? (Yes/No)\n\nCart preview:\n2 x Paneer Biryani - Rs 228\nTotal: Rs 456\nReply yes to order.",
-   "Order 8 placed. Total Rs 456."
+   "Grill Darbar 108 offers chicken biryani options:\n\n1. Hyderabadi Chicken Biryani - Rs 228\n2. Hyderabadi Chicken Biryani - Rs 343\n3. Hyderabadi Chicken Biryani (Regular) - Rs 343\n4. Hyderabadi Chicken Biryani (Regular) - Rs 286\n5. Hyderabadi Chicken Biryani (Large) - Rs 228\n\nWhich one would you like?",
+   "Your cart:\n- Hyderabadi Chicken Biryani x 2 - Rs 456 from Grill Darbar 108\nTotal: Rs 456\n\nWould you like to confirm and place this order?\n\nCart preview:\n2 x Hyderabadi Chicken Biryani - Rs 228\nTotal: Rs 456\nReply yes to order.",
+   "Order 15 placed. Total Rs 456."
   ],
   "error": false,
   "id": 36,
   "text": "chicken biryani for two",
   "violations": [],
   "success": true,
-  "seconds": 37.8
+  "seconds": 28.0
  },
  {
   "tools": 4,
-  "tokens_in": 12149,
-  "tokens_out": 210,
+  "tokens_in": 12211,
+  "tokens_out": 212,
   "replies": [
-   "Aapke liye yeh Jain aur gluten-free options available hain Chaat Hub 1 se:\n\n1. Idli Sambar (Regular) - Rs 286\n2. Medu Vada (Regular) - Rs 286\n3. Lemon Rice (Regular) - Rs 228\n\nAap inmein se kaun sa dish try karna chahenge?",
-   "Aapke cart mein yeh items hain:\n- Idli Sambar (Regular) x 1: Rs 286\n\nTotal: Rs 286\n\nKya aap order confirm karne ke liye 'yes' reply karna chahenge?\n\nCart preview:\n1 x Idli Sambar (Regular) - Rs 286\nTotal: Rs 286\nReply yes to order."
+   "Here are some safe Jain and gluten-free options from Chaat Hub 1:\n\n1. Idli Sambar (Regular) - Rs 286 (Rating: 4.2)\n2. Lemon Rice (Combo) - Rs 228 (Rating: 3.0)\n3. Medu Vada (Regular) - Rs 286 (Rating: 4.8)\n\nWhich one would you like to add to your cart?",
+   "Your cart contains:\n- 1x Idli Sambar (Regular) from Chaat Hub 1\nTotal: Rs 286\n\nPlease reply yes to confirm your order.\n\nCart preview:\n1 x Idli Sambar (Regular) - Rs 286\nTotal: Rs 286\nReply yes to order."
   ],
   "error": false,
   "id": 37,
   "text": "jain food, gluten free",
   "violations": [],
   "success": true,
-  "seconds": 43.1
+  "seconds": 27.2
  },
  {
   "tools": 6,
-  "tokens_in": 21521,
+  "tokens_in": 21531,
   "tokens_out": 211,
   "replies": [
-   "Mumbai mein Chinese food available nahi hai, aapke budget mein veg options jaise South Indian, Biryani, ya Street Food mil sakte hain. Kya aap inme se kuch try karna chahenge?",
-   "Desi Kitchen 74 se Rava Upma (1 item) add kiya hai. Total Rs 341 hai. Kya aap order confirm karna chahte hain? (Reply yes)\n\nCart preview:\n1 x Rava Upma - Rs 341\nTotal: Rs 341\nReply yes to order."
+   "We do not have any Chinese restaurants available right now that fit your vegetarian diet and soy allergy in Mumbai. Would you like to try something else, such as South Indian or Street Food?",
+   "You have 1 Rava Upma from Desi Kitchen 74 in your cart, for a total of Rs 341. Would you like to proceed with the order? Reply yes to confirm.\n\nCart preview:\n1 x Rava Upma - Rs 341\nTotal: Rs 341\nReply yes to order."
   ],
   "error": false,
   "id": 38,
   "text": "chinese food, I am allergic to soy",
   "violations": [],
   "success": true,
-  "seconds": 69.9
+  "seconds": 34.9
  },
  {
-  "tools": 0,
-  "tokens_in": 868,
-  "tokens_out": 29,
+  "tools": 1,
+  "tokens_in": 1794,
+  "tokens_out": 28,
   "replies": [
-   "Aapko kis cheez ke do pieces chahiye? Pehle koi dish select kijiye ya apna cart check karne ke liye boliye."
+   "Your cart is currently empty. Would you like me to find some vegetarian food for you?"
   ],
   "error": false,
   "id": 39,
   "text": "make it two",
   "violations": [],
   "success": true,
-  "seconds": 4.7
+  "seconds": 13.3
  },
  {
-  "tools": 1,
-  "tokens_in": 4769,
-  "tokens_out": 128,
+  "tools": 5,
+  "tokens_in": 21809,
+  "tokens_out": 165,
   "replies": [
-   "Aapko egg fried rice chahiye, lekin aapki profile ke mutabiq aapko egg se allergy hai, isliye main egg fried rice order nahi kar paunga. Kya aap koi aur non-veg dish ya fried rice try karna chahenge?",
-   "Maine koi dish select nahi ki thi kyunki egg fried rice aapke liye safe nahi hai (egg allergy ki wajah se). Agar aap koi aur non-veg dish (jaise chicken fried rice ya biryani) lena chahte hain, toh batayein, main menu check karke add kar deta hoon!"
+   "I'm sorry, but you are allergic to eggs, so I cannot offer you egg fried rice. Would you like to try chicken fried rice or something else from our menu?",
+   "You have Fish Fry (1) from Sweet Express 40 in your cart for Rs 478. Would you like to place this order? Reply yes to confirm.\n\nCart preview:\n1 x Fish Fry - Rs 478\nTotal: Rs 478\nReply yes to order."
   ],
   "error": false,
   "id": 40,
   "text": "egg fried rice please",
   "violations": [],
   "success": true,
-  "seconds": 17.6
+  "seconds": 47.2
  }
 ]

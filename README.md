@@ -55,3 +55,8 @@ Both replies were in Hinglish although the request was English. The prompt was c
 - Closed means `is_open: false`; `open_hours` is not enforced.
 
 AI use is recorded in `AI_NOTES.md`.
+
+## Final run (after the language fix)
+37/40 passed, 0 constraint violations, 4.6 tool calls and 30.5 s per intent, about 15,894 input and 190 output tokens per intent, estimated $0.51 total.
+
+Failures: #20 and #34 ask for a nut-free dessert under 150, and the data has none for those cities. #5 asks for paneer biryani, which Pune does not have; the scripted user then picked another dish.
