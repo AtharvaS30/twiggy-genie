@@ -37,8 +37,13 @@ aside{overflow:auto;padding:16px;border-left:1px solid var(--line)}
 <nav><button class="new" onclick="openChat(null)">New conversation</button><div id="chats"></div>
 <button onclick="logout()">Log out</button></nav>
 <main><div id="log"></div>
-<div id="bar"><input id="msg" placeholder="What would you like to eat?"><button id="send" class="go" onclick="send()">Send</button></div></main>
-<aside><h3>Your bill</h3><div id="cart"></div></aside>
+<div id="bar"><input id="msg" placeholder="What would you like to eat?"><button id="mic" onclick="listen()" title="Speak your order">🎤</button><button id="send" class="go" onclick="send()">Send</button></div></main>
+<aside><h3>Your bill</h3><div id="cart"></div>
+<details ontoggle="if(this.open)loadProfile()"><summary>Edit profile</summary>
+<select id="pcity"><option>Pune<option>Mumbai<option>Delhi<option>Bengaluru<option>Hyderabad<option>Chennai</select>
+<select id="pdiet"><option>veg<option>jain<option>eggetarian<option>nonveg</select>
+<input id="pall" placeholder="Allergies, comma separated"><input id="pbudget" type="number" min="1">
+<button onclick="saveProfile()">Save profile</button><p id="pnote">Saving empties your cart.</p></details></aside>
 </div>
 <script>
 const $=id=>document.getElementById(id); let token=sessionStorage.getItem("t"),chatId=null,busy=false;
@@ -59,12 +64,49 @@ const signup=()=>start("/api/signup",{email:$("email").value,password:$("passwor
   allergens:$("allergens").value.split(",").map(s=>s.trim()).filter(Boolean)});
 function enter(){$("auth").style.display="none";$("app").style.display="grid";openChat(null);cart()}
 function logout(){sessionStorage.removeItem("t");location.reload()}
-function add(e){const d=el("div",e.type==="tool"?"Used "+e.name.replaceAll("_"," "):e.text,e.type);$("log").append(d);d.scrollIntoView()}
+function add(e,live){
+  if(e.type==="order"){watch(e.id);return}
+  const text=e.type==="tool"?"Used "+e.name.replaceAll("_"," "):e.text;
+  const d=el("div",text,e.type);$("log").append(d);d.scrollIntoView();
+  if(live&&e.type==="reply"){ // typing effect: the text has already arrived
+    const words=text.split(/(?<= )/);let n=0;d.textContent="";
+    const t=setInterval(()=>{d.textContent+=words[n++]||"";d.scrollIntoView();if(n>=words.length)clearInterval(t)},25);
+    if(spoken)speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+  }
+}
+const watching=new Set();let spoken=false;
+async function watch(id){
+  const chat=chatId,key=chat+":"+id;if(watching.has(key))return;watching.add(key);
+  const box=el("div","","reply");
+  try{
+    const r=await fetch("/api/orders/"+id+"/events",{headers:auth()});if(!r.ok)return;
+    const reader=r.body.getReader(),dec=new TextDecoder();
+    for(;;){const {value,done}=await reader.read();if(done||chat!==chatId)break;
+      const found=dec.decode(value).match(/[A-Z_]{5,}/g);
+      if(found){box.textContent="Order "+id+": "+found.pop().replaceAll("_"," ").toLowerCase();if(!box.isConnected)$("log").append(box)}}
+  }finally{watching.delete(key)}
+}
+function listen(){
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!R){alert("Voice input works in Chrome or Edge.");return}
+  const r=new R();r.lang="en-IN";speechSynthesis.cancel();
+  r.onresult=e=>{$("msg").value=e.results[0][0].transcript;send(true)};
+  r.onend=()=>$("mic").textContent="🎤";$("mic").textContent="Listening…";r.start();
+}
+async function loadProfile(){const p=await api("/api/profile");
+  $("pcity").value=p.city;$("pdiet").value=p.diet;$("pall").value=p.allergens.join(", ");$("pbudget").value=p.budget}
+async function saveProfile(){
+  try{await api("/api/profile",{method:"PUT",body:JSON.stringify({city:$("pcity").value,diet:$("pdiet").value,
+    budget:+$("pbudget").value,allergens:$("pall").value.split(",")})});$("pnote").textContent="Saved. Your cart was emptied."}
+  catch(e){$("pnote").textContent="Could not save. Check the fields."}
+  cart();
+}
 async function chats(){$("chats").replaceChildren(...(await api("/api/conversations")).map(c=>button(c.title,()=>openChat(c.id),c.id===chatId?"on":"")))}
 async function openChat(id){
   if(busy)return;chatId=id;$("log").replaceChildren();
-  if(id)(await api("/api/conversations/"+id)).forEach(add);
-  else add({type:"reply",text:"Tell me what you want to eat. I will show options and order only after you say yes."});
+  if(id)(await api("/api/conversations/"+id)).forEach(e=>add(e));
+  else{const hr=new Date().getHours(),meal=hr<11?"breakfast":hr<16?"lunch":hr<19?"a snack":"dinner";
+    add({type:"reply",text:"Time for "+meal+"? Tell me what you like, or say “my usual”. I order only after you say yes."});}
   chats();
 }
 async function change(dish,quantity){
@@ -83,7 +125,8 @@ async function cart(){
   const total=el("div","","row total");total.append(el("span","Total"),el("span","₹"+c.total));
   $("cart").replaceChildren(el("b",c.restaurant),...rows,total,el("p",c.over_budget?"This is above your budget.":"Type “checkout” to review and order."));
 }
-async function send(){
+async function send(voice){
+  spoken=voice===true;
   const message=$("msg").value.trim(); if(!message||busy)return;
   busy=true;$("msg").value="";$("send").disabled=true;add({type:"user",text:message});
   try{
@@ -93,7 +136,7 @@ async function send(){
     for(;;){const {value,done}=await reader.read();if(done)break;
       buf+=dec.decode(value,{stream:true});const lines=buf.split("\n");buf=lines.pop();
       for(const line of lines){const e=JSON.parse(line);
-        if(e.type==="conversation")chatId=e.id;else{add(e);if(e.type==="tool")cart()}}}
+        if(e.type==="conversation")chatId=e.id;else{add(e,true);if(e.type==="tool")cart()}}}
   }catch(e){add({type:"reply",text:"Something went wrong. Please send that again."})}
   busy=false;$("send").disabled=false;cart();chats();
 }

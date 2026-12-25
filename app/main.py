@@ -1,3 +1,4 @@
+import asyncio
 import json
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -11,7 +12,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app import agent, conversations, orders
 from app.auth import check_password, hash_password, issue_token, user_for_token
-from app.db import Session, User
+from app.db import Cart, Session, User
 from app.mcp_server import BearerAuth, mcp
 from app.search import city_centre, search_restaurants
 from app.seed import seed
@@ -97,6 +98,35 @@ def eval_token(body: Profile):
 @app.get("/api/profile")
 def profile(user: User = Depends(current_user)):
     return {k: getattr(user, k) for k in ("email", "address", "city", "diet", "allergens", "budget")}
+
+
+@app.put("/api/profile")
+def update_profile(body: Profile, user: User = Depends(current_user)):
+    with Session.begin() as s:
+        if city_centre(s, body.city) is None:
+            raise HTTPException(400, "We do not deliver in this city")
+        row = s.get(User, user.id)
+        row.diet, row.city, row.budget = body.diet, body.city, body.budget
+        row.allergens = [a.strip().lower() for a in body.allergens if a.strip()]
+        # old items may now be unsafe or in another city, so start with an empty cart
+        s.query(Cart).filter_by(user_id=user.id).delete()
+    return {"ok": True}
+
+
+@app.get("/api/orders/{order_id}/events")
+def order_events(order_id: int, user: User = Depends(current_user)):
+    orders.track_order(user, order_id)  # fail early if it is not this user's order
+
+    async def stream():
+        last = None
+        while last not in ("DELIVERED", "CANCELLED"):
+            status = orders.track_order(user, order_id)["status"]
+            if status != last:
+                last = status
+                yield f"data: {status}\n\n"
+            await asyncio.sleep(3)
+
+    return StreamingResponse(stream(), media_type="text/event-stream")
 
 
 @app.get("/api/restaurants")

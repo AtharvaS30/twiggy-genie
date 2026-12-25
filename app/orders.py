@@ -1,6 +1,7 @@
 """Menu, cart and order rules. REST and MCP both call these functions."""
 import secrets
 import time
+from collections import Counter
 
 from sqlalchemy import select, update
 
@@ -164,3 +165,19 @@ def cancel_order(user, order_id: int) -> dict:
             raise OrderError("Too late to cancel")
         o.cancelled = True
     return track_order(user, order_id)
+
+
+def usual(user) -> list[str]:
+    """The dishes this user has ordered most, skipping any that are now unsafe."""
+    with Session() as s:
+        rows = s.query(Order).filter_by(user_id=user.id, cancelled=False)
+        counts = Counter()
+        for o in rows.order_by(Order.id.desc()).limit(20):
+            counts.update(o.items)
+        out = []
+        for dish_id, _ in counts.most_common():
+            d = s.get(Dish, dish_id)
+            if d and not _reasons(user, d):
+                r = s.get(Restaurant, d.restaurant_id)
+                out.append(f"{d.name} from {r.name} (dish_id {d.id})")
+        return out[:3]

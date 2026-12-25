@@ -64,3 +64,22 @@ def test_allergen_blocked():
                 assert add(allergic, d["id"]).status_code == 400
                 return
     raise AssertionError("no peanut dish found")
+
+
+def test_usual_and_profile_change():
+    h = login()
+    add(h, first_dish(h))
+    order = place(h, preview(h)["confirmation_id"]).json()["order_id"]
+    assert client.get(f"/api/orders/{order}/events", headers=login()).status_code == 400
+    add(h, first_dish(h))
+    res = client.put("/api/profile", headers=h, json={
+        "diet": "veg", "allergens": ["Peanut"], "city": "Pune", "budget": 900})
+    assert res.status_code == 200
+    assert client.get("/api/cart", headers=h).json()["items"] == []
+    assert client.get("/api/profile", headers=h).json()["allergens"] == ["peanut"]
+
+
+def test_hinglish_words():
+    from app import agent
+    assert agent.YES.fullmatch("haan kar do")
+    assert agent.PICKS.search("pehla wala")
