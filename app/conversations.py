@@ -37,3 +37,8 @@ def save(user, chat: dict):
         row = _own(s, user, chat["id"])
         row.messages, row.history = chat["messages"], chat["history"]
         row.pending, row.updated_at = chat["pending"], time.time()
+
+
+def delete(user, cid: str):
+    with Session.begin() as s:
+        s.delete(_own(s, user, cid))

@@ -47,6 +47,9 @@ def test_order_needs_a_yes(live, monkeypatch):
         assert client.get("/").status_code == 200
         url = f"/api/conversations/{chat['conversation_id']}"
         assert client.get(url, headers=h).json()
+        stranger = client.post("/api/eval/token", json={
+            "diet": "veg", "allergens": [], "city": "Pune", "budget": 500}).json()["token"]
+        assert client.delete(url, headers={"Authorization": f"Bearer {stranger}"}).status_code == 404
         other = client.post("/api/eval/token", json={
             "diet": "veg", "allergens": [], "city": "Pune", "budget": 500}).json()["token"]
         assert client.get(url, headers={"Authorization": f"Bearer {other}"}).status_code == 404
@@ -75,3 +78,13 @@ def test_no_add_until_user_chooses(live):
     assert agent.user_chose("the masala dosa", "D0001")
     assert agent.user_chose("add the first one", "D0001")
     assert agent.user_chose("2", "D0001")
+
+
+def test_delete_own_chat(live):
+    h = {"Authorization": "Bearer " + live.post("/api/eval/token", json={
+        "diet": "veg", "allergens": [], "city": "Pune", "budget": 500}).json()["token"]}
+    from app import conversations
+    from app.auth import user_for_token
+    cid = conversations.load(user_for_token(h["Authorization"][7:]), None, "bye")["id"]
+    assert live.delete(f"/api/conversations/{cid}", headers=h).status_code == 200
+    assert live.get("/api/conversations", headers=h).json() == []

@@ -25,6 +25,11 @@ aside{overflow:auto;padding:16px;border-left:1px solid var(--line)}
 nav details{margin:12px 0}nav summary{cursor:pointer;padding:10px 12px}
 nav details input,nav details select{display:block;width:100%;margin:6px 0}
 nav details button{border-color:#ffffff55}
+nav{display:flex;flex-direction:column;min-height:0}#chats{flex:1;overflow:auto}
+#me{border-top:1px solid #ffffff44;margin:0}
+.chat{display:flex;flex-wrap:wrap;align-items:center}
+nav .chat button{width:auto}nav .chat .title{flex:1;min-width:0}
+nav .chat .del{width:100%;color:#ff9d8f}
 </style>
 <div id="auth">
 <input id="email" placeholder="Email"><input id="password" type="password" placeholder="Password (8+)">
@@ -38,12 +43,13 @@ nav details button{border-color:#ffffff55}
 </div>
 <div id="app">
 <nav><button class="new" onclick="openChat(null)">New conversation</button><div id="chats"></div>
+<details id="me"><summary>👤 Profile</summary>
 <details ontoggle="if(this.open)loadProfile()"><summary>Edit profile</summary>
 <select id="pcity"><option>Pune<option>Mumbai<option>Delhi<option>Bengaluru<option>Hyderabad<option>Chennai</select>
 <select id="pdiet"><option>veg<option>jain<option>eggetarian<option>nonveg</select>
 <input id="pall" placeholder="Allergies, comma separated"><input id="pbudget" type="number" min="1">
 <button onclick="saveProfile()">Save profile</button><p id="pnote">Saving empties your cart.</p></details>
-<button onclick="logout()">Log out</button></nav>
+<button onclick="logout()">Log out</button></details></nav>
 <main><div id="log"></div>
 <div id="bar"><input id="msg" placeholder="What would you like to eat?"><button id="mic" onclick="listen()" title="Speak your order">🎤</button><button id="send" class="go" onclick="send()">Send</button></div></main>
 <aside><h3>Your bill</h3><div id="cart"></div></aside>
@@ -104,7 +110,17 @@ async function saveProfile(){
   catch(e){$("pnote").textContent="Could not save. Check the fields."}
   cart();
 }
-async function chats(){$("chats").replaceChildren(...(await api("/api/conversations")).map(c=>button(c.title,()=>openChat(c.id),c.id===chatId?"on":"")))}
+function chatRow(c){
+  const row=el("div","","chat"),del=button("Delete chat",()=>removeChat(c.id),"del");del.hidden=true;
+  const dots=button("⋮",()=>del.hidden=!del.hidden);dots.title="Chat options";
+  row.append(button(c.title,()=>openChat(c.id),"title"+(c.id===chatId?" on":"")),dots,del);return row;
+}
+async function removeChat(id){
+  if(busy||!confirm("Delete this chat?"))return;
+  await api("/api/conversations/"+id,{method:"DELETE"});
+  if(id===chatId)openChat(null);else chats();
+}
+async function chats(){$("chats").replaceChildren(...(await api("/api/conversations")).map(c=>chatRow(c)))}
 async function openChat(id){
   if(busy)return;chatId=id;$("log").replaceChildren();
   if(id)(await api("/api/conversations/"+id)).forEach(e=>add(e));

@@ -210,6 +210,12 @@ def conversation(cid: str, user: User = Depends(current_user)):
     return conversations.load(user, cid)["messages"]
 
 
+@app.delete("/api/conversations/{cid}")
+def delete_conversation(cid: str, user: User = Depends(current_user)):
+    conversations.delete(user, cid)
+    return {"ok": True}
+
+
 @app.get("/")
 def home():
     return FileResponse(Path(__file__).parent / "static" / "index.html")
