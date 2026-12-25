@@ -60,3 +60,5 @@ AI use is recorded in `AI_NOTES.md`.
 37/40 passed, 0 constraint violations, 4.6 tool calls and 30.5 s per intent, about 15,894 input and 190 output tokens per intent, estimated $0.51 total.
 
 Failures: #20 and #34 ask for a nut-free dessert under 150, and the data has none for those cities. #5 asks for paneer biryani, which Pune does not have; the scripted user then picked another dish.
+
+Tested with MCP Inspector 2.20.0 on the live server: connected with a bearer token and placed an order through the MCP tools.
