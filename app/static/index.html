@@ -30,6 +30,25 @@ nav{display:flex;flex-direction:column;min-height:0}#chats{flex:1;overflow:auto}
 .chat{display:flex;flex-wrap:wrap;align-items:center}
 nav .chat button{width:auto}nav .chat .title{flex:1;min-width:0}
 nav .chat .del{width:100%;color:#ff9d8f}
+#app{grid-template-columns:290px 1fr 340px}
+nav{font-size:16px}main{font-size:17px}
+#log div{max-width:760px}#log{padding:24px max(20px,calc((100% - 760px)/2))}
+#bar{width:100%;max-width:800px;margin:0 auto;border-top:0}
+#msg{padding:18px 20px;border-radius:16px;font-size:17px}
+.chat{position:relative;flex-wrap:nowrap;border-radius:8px}.chat:hover,.chat.on{background:#ffffff1f}
+nav .chat button{margin:0;background:none}nav .chat .dots{visibility:hidden}
+.chat:hover .dots,.chat.on .dots,.dots:focus{visibility:visible}
+@media(hover:none){nav .chat .dots{visibility:visible}}
+.menu{position:absolute;right:4px;top:100%;z-index:5;background:#fff;border-radius:10px;box-shadow:0 6px 24px #0006;padding:4px;min-width:150px}
+nav .menu .del{width:100%;color:#c2361f}nav .menu .del:hover{background:#fdecea}
+dialog{border:0;border-radius:14px;padding:20px;max-width:380px;text-align:right;box-shadow:0 10px 40px #0005}
+dialog h3,dialog p{text-align:left;margin-top:0;overflow-wrap:anywhere}
+@media(max-width:850px){#app{display:flex}}
+#app{position:relative;grid-template-columns:var(--left,290px) minmax(0,1fr) var(--right,340px)}
+.grip{position:absolute;top:0;bottom:0;width:8px;cursor:col-resize;z-index:4;touch-action:none}
+.grip:hover,.grip:active{background:#c2361f55}
+#gl{left:calc(var(--left,290px) - 4px)}#gr{right:calc(var(--right,340px) - 4px)}
+@media(max-width:850px){.grip{display:none}}
 </style>
 <div id="auth">
 <input id="email" placeholder="Email"><input id="password" type="password" placeholder="Password (8+)">
@@ -42,6 +61,7 @@ nav .chat .del{width:100%;color:#ff9d8f}
 <button onclick="signup()">Sign up</button><p id="error"></p>
 </div>
 <div id="app">
+<div id="gl" class="grip" title="Drag to resize"></div><div id="gr" class="grip" title="Drag to resize"></div>
 <nav><button class="new" onclick="openChat(null)">New conversation</button><div id="chats"></div>
 <details id="me"><summary>👤 Profile</summary>
 <details ontoggle="if(this.open)loadProfile()"><summary>Edit profile</summary>
@@ -54,6 +74,8 @@ nav .chat .del{width:100%;color:#ff9d8f}
 <div id="bar"><input id="msg" placeholder="What would you like to eat?"><button id="mic" onclick="listen()" title="Speak your order">🎤</button><button id="send" class="go" onclick="send()">Send</button></div></main>
 <aside><h3>Your bill</h3><div id="cart"></div></aside>
 </div>
+<dialog id="confirm"><h3>Delete chat?</h3><p id="ctext"></p>
+<button onclick="document.getElementById('confirm').close()">Cancel</button><button id="yesdel" class="go">Delete</button></dialog>
 <script>
 const $=id=>document.getElementById(id); let token=sessionStorage.getItem("t"),chatId=null,busy=false;
 const auth=()=>({Authorization:"Bearer "+token,"Content-Type":"application/json"});
@@ -110,15 +132,21 @@ async function saveProfile(){
   catch(e){$("pnote").textContent="Could not save. Check the fields."}
   cart();
 }
+function closeMenus(){document.querySelectorAll(".menu").forEach(m=>m.hidden=true)}
+document.addEventListener("click",closeMenus);
 function chatRow(c){
-  const row=el("div","","chat"),del=button("Delete chat",()=>removeChat(c.id),"del");del.hidden=true;
-  const dots=button("⋮",()=>del.hidden=!del.hidden);dots.title="Chat options";
-  row.append(button(c.title,()=>openChat(c.id),"title"+(c.id===chatId?" on":"")),dots,del);return row;
+  const row=el("div","","chat"+(c.id===chatId?" on":"")),menu=el("div","","menu");menu.hidden=true;
+  menu.append(button("🗑 Delete",()=>askDelete(c),"del"));
+  const dots=button("⋯",e=>{e.stopPropagation();const open=menu.hidden;closeMenus();menu.hidden=!open},"dots");
+  dots.title="Chat options";
+  row.append(button(c.title,()=>openChat(c.id),"title"),dots,menu);return row;
 }
-async function removeChat(id){
-  if(busy||!confirm("Delete this chat?"))return;
-  await api("/api/conversations/"+id,{method:"DELETE"});
-  if(id===chatId)openChat(null);else chats();
+function askDelete(c){
+  if(busy)return;const box=$("confirm");
+  $("ctext").textContent="“"+c.title+"” will be permanently deleted.";
+  $("yesdel").onclick=async()=>{box.close();await api("/api/conversations/"+c.id,{method:"DELETE"});
+    if(c.id===chatId)openChat(null);else chats()};
+  box.showModal();
 }
 async function chats(){$("chats").replaceChildren(...(await api("/api/conversations")).map(c=>chatRow(c)))}
 async function openChat(id){
@@ -161,4 +189,15 @@ async function send(voice){
 }
 $("msg").onkeydown=e=>{if(e.key==="Enter")send()};
 if(token)enter();
+// drag the sidebar edges; widths are remembered in this browser
+for(const [id,name] of [["gl","--left"],["gr","--right"]]){
+  const grip=$(id),set=w=>$("app").style.setProperty(name,w+"px");
+  const saved=localStorage.getItem(name);if(saved)set(saved);
+  grip.onpointerdown=e=>{e.preventDefault();grip.setPointerCapture(e.pointerId)};
+  grip.onpointermove=e=>{
+    if(!grip.hasPointerCapture(e.pointerId))return;
+    const w=Math.round(Math.min(Math.max(id==="gl"?e.clientX:innerWidth-e.clientX,200),Math.min(480,innerWidth*.35)));
+    set(w);localStorage.setItem(name,w);
+  };
+}
 </script>
