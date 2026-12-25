@@ -22,6 +22,9 @@ aside{overflow:auto;padding:16px;border-left:1px solid var(--line)}
 .item{padding:10px 0;border-bottom:1px dashed #bbb}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .item button{padding:2px 11px}.total{font-size:20px;font-weight:700;padding-top:12px;color:var(--leaf)}
 @media(max-width:850px){#app{display:flex;flex-direction:column;height:auto}main{height:75vh}nav{max-height:170px}}
+nav details{margin:12px 0}nav summary{cursor:pointer;padding:10px 12px}
+nav details input,nav details select{display:block;width:100%;margin:6px 0}
+nav details button{border-color:#ffffff55}
 </style>
 <div id="auth">
 <input id="email" placeholder="Email"><input id="password" type="password" placeholder="Password (8+)">
@@ -35,15 +38,15 @@ aside{overflow:auto;padding:16px;border-left:1px solid var(--line)}
 </div>
 <div id="app">
 <nav><button class="new" onclick="openChat(null)">New conversation</button><div id="chats"></div>
-<button onclick="logout()">Log out</button></nav>
-<main><div id="log"></div>
-<div id="bar"><input id="msg" placeholder="What would you like to eat?"><button id="mic" onclick="listen()" title="Speak your order">🎤</button><button id="send" class="go" onclick="send()">Send</button></div></main>
-<aside><h3>Your bill</h3><div id="cart"></div>
 <details ontoggle="if(this.open)loadProfile()"><summary>Edit profile</summary>
 <select id="pcity"><option>Pune<option>Mumbai<option>Delhi<option>Bengaluru<option>Hyderabad<option>Chennai</select>
 <select id="pdiet"><option>veg<option>jain<option>eggetarian<option>nonveg</select>
 <input id="pall" placeholder="Allergies, comma separated"><input id="pbudget" type="number" min="1">
-<button onclick="saveProfile()">Save profile</button><p id="pnote">Saving empties your cart.</p></details></aside>
+<button onclick="saveProfile()">Save profile</button><p id="pnote">Saving empties your cart.</p></details>
+<button onclick="logout()">Log out</button></nav>
+<main><div id="log"></div>
+<div id="bar"><input id="msg" placeholder="What would you like to eat?"><button id="mic" onclick="listen()" title="Speak your order">🎤</button><button id="send" class="go" onclick="send()">Send</button></div></main>
+<aside><h3>Your bill</h3><div id="cart"></div></aside>
 </div>
 <script>
 const $=id=>document.getElementById(id); let token=sessionStorage.getItem("t"),chatId=null,busy=false;
